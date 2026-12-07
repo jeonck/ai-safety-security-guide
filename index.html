@@ -856,7 +856,7 @@ AISP_AgentSpans
 
       <footer>
         <p><strong>AI Safety &amp; Security — 이력 · 구성 · 조직 내 적용</strong> · 2026-12 · <a href="https://github.com/jeonck/ai-safety-security-guide">GitHub 저장소</a> · <a href="https://jeonck.github.io/aisp-telemetry-simulator/">시뮬레이터</a></p>
-        <p>Built as a static page — no build step, no tracking, no external fonts.</p>
+        <p>정적 페이지 — 빌드 없음, 추적 없음, 외부 폰트 없음.</p>
       </footer>
     </section>
   
@@ -1639,6 +1639,8 @@ AISP_AgentSpans
       var k = el.getAttribute('data-doc-i18n');
       if (t[k]) el.textContent = t[k];
     });
+    var topBtn = document.getElementById('totop');
+    if (topBtn) topBtn.setAttribute('aria-label', t.top);
     var refs = document.getElementById('topRefs');
     if (refs) refs.href = '#' + (LANG === 'en' ? 'en-references' : 'ko-references');
     Array.prototype.forEach.call(document.querySelectorAll('.lang button'), function (b) {
