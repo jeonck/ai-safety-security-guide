@@ -1629,6 +1629,12 @@ AISP_AgentSpans
 
   function applyChrome() {
     var t = TEXT[LANG];
+    document.title = LANG === 'en'
+      ? 'AI Safety & Security — History, Architecture, Adoption (2023–2026)'
+      : 'AI Safety & Security — 이력 · 구성 · 조직 내 적용 (2023–2026)';
+    Array.prototype.forEach.call(document.querySelectorAll('.copybtn'), function (b) {
+      b.textContent = LANG === 'en' ? 'Copy' : '복사';
+    });
     Array.prototype.forEach.call(document.querySelectorAll('[data-doc-i18n]'), function (el) {
       var k = el.getAttribute('data-doc-i18n');
       if (t[k]) el.textContent = t[k];
@@ -1686,6 +1692,7 @@ AISP_AgentSpans
       btn.className = 'copybtn';
       btn.type = 'button';
       btn.textContent = LANG === 'en' ? 'Copy' : '복사';
+      btn.setAttribute('aria-label', LANG === 'en' ? 'Copy code' : '코드 복사');
       btn.addEventListener('click', function () {
         var text = pre.querySelector('code') ? pre.querySelector('code').innerText : pre.innerText;
         if (navigator.clipboard && navigator.clipboard.writeText) {

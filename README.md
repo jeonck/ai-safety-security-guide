@@ -2,7 +2,7 @@
 
 2023–2026년 AI Safety & Security의 변화를 **이력(History) · 구성(Architecture) · 조직 내 적용(Adoption)** 세 부분으로 정리한 한국어 기술 가이드입니다. Microsoft AeGIS의 AI Safety Platform(AISP, 채용공고 `200055486`) 직무 분석과 2025–2026년 공개 자료를 바탕으로 했습니다.
 
-**읽기:** https://jeonck.github.io/ai-safety-security-guide/
+**읽기:** https://jeonck.github.io/ai-safety-security-guide/ — 헤더의 **KO / EN** 버튼으로 한국어·영어를 전환합니다.
 
 ## 다루는 내용
 
@@ -44,6 +44,12 @@ README.md
 - Cloud Security Alliance 연구 노트와 전문가 LinkedIn 글은 **2차 자료**로 구분했습니다.
 - AISP 내부 아키텍처처럼 공개 자료로 확인되지 않는 부분은 **해석**으로 표시했습니다.
 - 이 문서는 학습·면접 대비용이며 Microsoft 또는 OWASP의 공식 문서가 아닙니다.
+
+## 언어
+
+- 헤더 우측 **KO / EN** 토글로 전체 문서(본문·표·다이어그램 라벨·목차·참고 자료)를 전환합니다.
+- 선택한 언어는 브라우저에 저장되어 다음 방문에도 유지됩니다.
+- 모든 내용이 한 파일(`index.html`)에 두 언어로 들어 있어 빌드나 외부 요청이 없습니다.
 
 ## 라이선스
 
