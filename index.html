@@ -1646,6 +1646,7 @@ AISP_AgentSpans
       : 'AI Safety & Security — 이력 · 구성 · 조직 내 적용 (2023–2026)';
     Array.prototype.forEach.call(document.querySelectorAll('.copybtn'), function (b) {
       b.textContent = LANG === 'en' ? 'Copy' : '복사';
+      b.setAttribute('aria-label', LANG === 'en' ? 'Copy code' : '코드 복사');
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-doc-i18n]'), function (el) {
       var k = el.getAttribute('data-doc-i18n');
