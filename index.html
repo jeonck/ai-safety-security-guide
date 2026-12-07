@@ -1,11 +1,20 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Safety &amp; Security — 이력 · 구성 · 조직 내 적용 (2023–2026)</title>
-<meta name="description" content="OWASP LLM/Agentic Top 10, Microsoft AI Red Team 실패 모드 분류 v2.0, 프로덕션 가드레일 개입 지점, AISP 텔레메트리·공격 재구성 아키텍처를 이력·구성·조직 내 적용의 세 부분으로 정리한 한국어 기술 가이드.">
+<title>AI Safety &amp; Security — History, Architecture, Adoption (2023–2026)</title>
+<meta name="description" content="A technical guide to AI safety and security in three parts — history, architecture, and organizational adoption (2023–2026) — covering the OWASP LLM/Agentic Top 10, the Microsoft AI Red Team failure-mode taxonomy v2.0, production guardrail intervention points, and the AISP telemetry and attack-reconstruction architecture. English default, Korean toggle.">
 <meta name="color-scheme" content="light">
+<script>
+  try {
+    var pref = localStorage.getItem('ai-safety-guide.lang');
+    if (pref === 'ko' || pref === 'en') {
+      document.documentElement.setAttribute('data-lang-pref', pref);
+      document.documentElement.lang = pref;
+    }
+  } catch (e) {}
+</script>
 <style>
   :root{
     --ink:#14171f; --muted:#59616f; --faint:#8b93a1;
@@ -157,6 +166,9 @@
   .lang button:hover{color:var(--ink)}
   .lang button.on{background:var(--ink);color:#fff}
   .doc[hidden]{display:none}
+  /* honour a saved KO preference before the main script runs (no wrong-language flash) */
+  html[data-lang-pref="ko"] #doc-ko{display:block}
+  html[data-lang-pref="ko"] #doc-en{display:none}
   .topbar .lang{margin-right:4px}
   @media (max-width:640px){ .topbar .lang{margin-right:0} .topbar .cta{padding:7px 11px;font-size:12.5px} }
 </style>
@@ -164,27 +176,27 @@
 <body>
 <div class="progress" id="progress"></div>
 <header class="topbar">
-  <a class="brand" href="#top"><span class="mark">AI</span><span class="full" data-doc-i18n="brand">Safety &amp; Security 가이드</span></a>
+  <a class="brand" href="#top"><span class="mark">AI</span><span class="full" data-doc-i18n="brand">Safety &amp; Security Guide</span></a>
   <span class="spacer"></span>
   <div class="lang" role="group" aria-label="Language / 언어">
-    <button type="button" data-lang="ko" class="on" aria-pressed="true">KO</button>
-    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    <button type="button" data-lang="ko" aria-pressed="false">KO</button>
+    <button type="button" data-lang="en" class="on" aria-pressed="true">EN</button>
   </div>
-  <a class="ghost" href="#ko-references" id="topRefs" data-doc-i18n="refs">참고 자료</a>
-  <a class="cta" href="https://jeonck.github.io/aisp-telemetry-simulator/" data-doc-i18n="cta">▶ 시뮬레이터 실행</a>
+  <a class="ghost" href="#en-references" id="topRefs" data-doc-i18n="refs">References</a>
+  <a class="cta" href="https://jeonck.github.io/aisp-telemetry-simulator/" data-doc-i18n="cta">▶ Open simulator</a>
 </header>
 <div class="wrap">
   <aside>
-    <p class="toc-title" data-doc-i18n="toc">목차</p>
+    <p class="toc-title" data-doc-i18n="toc">Contents</p>
     <details class="mobiletoc">
-      <summary data-doc-i18n="tocOpen">목차 펼치기</summary>
+      <summary data-doc-i18n="tocOpen">Show contents</summary>
       <ul class="toc" id="toc-mobile"></ul>
     </details>
     <ul class="toc" id="toc"></ul>
   </aside>
 
   <main id="top">
-    <div class="doc" id="doc-ko" lang="ko">
+    <div class="doc" id="doc-ko" lang="ko" hidden>
     <div class="hero">
       <span class="kicker">Study Guide · 2026 Edition</span>
       <h1>AI Safety &amp; Security<br>이력 · 구성 · 조직 내 적용</h1>
@@ -862,7 +874,7 @@ AISP_AgentSpans
   
     </div>
 
-    <div class="doc" id="doc-en" lang="en" hidden>
+    <div class="doc" id="doc-en" lang="en">
     <div class="hero">
       <span class="kicker">Study Guide · 2026 Edition</span>
       <h1>AI Safety &amp; Security<br>History · Architecture · Adoption</h1>
@@ -1546,7 +1558,7 @@ AISP_AgentSpans
 
 <script>
 (function () {
-  var LANG = 'ko';
+  var LANG = 'en';
   try { var s = localStorage.getItem('ai-safety-guide.lang'); if (s === 'en' || s === 'ko') LANG = s; } catch (e) {}
 
   var TEXT = {
@@ -1667,8 +1679,7 @@ AISP_AgentSpans
     LANG = next;
     try { localStorage.setItem('ai-safety-guide.lang', LANG); } catch (e) {}
 
-    currentDoc().hidden = false;
-    otherDoc().hidden = true;
+    applyDocVisibility();
     applyChrome();
     buildToc();
 
@@ -1708,11 +1719,16 @@ AISP_AgentSpans
     });
   }
 
+  function applyDocVisibility() {
+    var koDoc = document.getElementById('doc-ko');
+    var enDoc = document.getElementById('doc-en');
+    if (koDoc) koDoc.hidden = LANG !== 'ko';
+    if (enDoc) enDoc.hidden = LANG !== 'en';
+  }
+
   function init() {
-    if (LANG === 'en') {
-      document.getElementById('doc-ko').hidden = true;
-      document.getElementById('doc-en').hidden = false;
-    }
+    document.documentElement.removeAttribute('data-lang-pref');
+    applyDocVisibility();
     applyChrome();
     buildToc();
     addCopyButtons();
